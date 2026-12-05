@@ -1,0 +1,6 @@
+window.NHS_CONFIG = {
+  SUPABASE_URL: "https://mqzsavdrxyrwlztstcxd.supabase.co",
+  SUPABASE_PUBLISHABLE_KEY: "sb_publishable_1CqHunTdD_s-NqhFjuUBwA_KpSkTMym",
+  ADMIN_EMAIL: "dhiraj12jagne@gmail.com",
+  OWNER_WHATSAPP: "9197248918278"
+};
