@@ -115,7 +115,7 @@ $("#bookingForm").addEventListener("submit",async e=>{
   const payload={name:String(f.get("name")).trim(),phone:String(f.get("phone")).trim(),area:String(f.get("area")).trim(),address:String(f.get("address")).trim(),service:String(f.get("service")),details:String(f.get("details")||""),status:"Booking Received",preferred_date:f.get("preferred_date"),preferred_time:f.get("preferred_time")};
   const btn=e.target.querySelector('button[type="submit"]');btn.disabled=true;btn.textContent="Submitting...";
   const {data,error}=await sb.rpc("submit_booking",{
-    p_name:payload.name,p_mobile:payload.mobile,p_area:payload.area,p_address:payload.address,
+    p_name:payload.name,p_phone:payload.phone,p_area:payload.area,p_address:payload.address,
     p_service:payload.service,p_details:payload.details,
     p_preferred_date:payload.preferred_date,p_preferred_time:payload.preferred_time
   });
@@ -130,7 +130,7 @@ $("#bookingForm").addEventListener("submit",async e=>{
 $("#trackForm").addEventListener("submit",async e=>{
   e.preventDefault();hideResult("#trackResult");if(!sb)return showResult("#trackResult","Database connection उपलब्ध नहीं है।");
   const f=new FormData(e.target),id=Number(f.get("id")),phone=String(f.get("phone"));
-  const {data,error}=await sb.rpc("track_booking",{p_booking_id:id,p_phone:phone});
+  const {data,error}=await sb.rpc("track_booking",{p_booking_id:id,p_mobile:mobile});
   if(error){
     console.error("track_booking RPC error:",error);
     return showResult("#trackResult","Tracking में समस्या आई: "+error.message+"। कृपया Admin से संपर्क करें।");
