@@ -130,7 +130,7 @@ $("#bookingForm").addEventListener("submit",async e=>{
 $("#trackForm").addEventListener("submit",async e=>{
   e.preventDefault();hideResult("#trackResult");if(!sb)return showResult("#trackResult","Database connection उपलब्ध नहीं है।");
   const f=new FormData(e.target),id=Number(f.get("id")),phone=String(f.get("phone"));
-  const {data,error}=await sb.rpc("track_booking",{p_booking_id:id,p_mobile:mobile});
+  const {data,error}=await sb.rpc("track_booking",{p_booking_id:id,p_mobile:phone});
   if(error){
     console.error("track_booking RPC error:",error);
     return showResult("#trackResult","Tracking में समस्या आई: "+error.message+"। कृपया Admin से संपर्क करें।");
